@@ -11,7 +11,7 @@ import sys
 
 import requests
 
-DEFAULT_URL = "https://census-income-api.onrender.com"
+DEFAULT_URL = "https://census-income-api-nl73.onrender.com"
 
 SAMPLE = {
     "age": 52,

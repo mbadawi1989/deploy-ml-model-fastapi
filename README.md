@@ -1,7 +1,7 @@
 # Census Income Classifier — FastAPI + CI/CD
 
 * **GitHub repository:** https://github.com/mbadawi1989/deploy-ml-model-fastapi
-* **Live API:** https://census-income-api.onrender.com (docs at `/docs`)
+* **Live API:** https://census-income-api-nl73.onrender.com (docs at `/docs`)
 * **Platform workflow:** GitHub + GitHub Actions (CI) + Render (CD, deploys only after CI checks pass)
 * **Python:** 3.11.9 locally, in CI and on Render
 
