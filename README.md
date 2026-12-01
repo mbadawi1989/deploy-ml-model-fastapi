@@ -1,3 +1,42 @@
+# Census Income Classifier — FastAPI + CI/CD
+
+* **GitHub repository:** https://github.com/mbadawi1989/deploy-ml-model-fastapi
+* **Live API:** https://census-income-api.onrender.com (docs at `/docs`)
+* **Platform workflow:** GitHub + GitHub Actions (CI) + Render (CD, deploys only after CI checks pass)
+* **Python:** 3.11.9 locally, in CI and on Render
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `starter/ml/data.py` | `process_data` — one-hot encoding + label binarizing |
+| `starter/ml/model.py` | train, inference, metrics, save/load, slice metrics |
+| `starter/ml/config.py` | paths and feature list (resolved from the package, so they work locally, in CI and on Render) |
+| `starter/train_model.py` | trains the model, saves `model/*.joblib`, writes `slice_output.txt` |
+| `main.py` | FastAPI app: `GET /` greeting, `POST /model` inference |
+| `tests/` | 7 model unit tests + 4 API tests |
+| `live_post.py` | POSTs to the live API with `requests` and prints the result and status code |
+| `model_card.md` | model card |
+| `.github/workflows/ci.yml` | pytest + flake8 on push to `main`/`master` |
+| `render.yaml` | Render service, auto-deploy after CI checks pass |
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt && pip install -e .
+python -m starter.train_model        # optional: model artifacts are committed
+pytest -v && flake8 .
+uvicorn main:app --reload            # http://127.0.0.1:8000/docs
+python live_post.py                  # query the deployed API
+```
+
+`data/census.csv` has had the spaces after each comma removed; column names are unchanged.
+
+---
+
+# Original starter instructions
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 The repository root is the project root. Run installation, tests, DVC, and deployment commands from here. `requirements.txt`, `setup.py`, `main.py`, `sanitycheck.py`, and `data/census.csv` are at the root. `starter/` contains the Python package; for example, import `process_data` with `from starter.ml.data import process_data`.
