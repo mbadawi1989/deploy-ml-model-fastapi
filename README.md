@@ -5,6 +5,13 @@
 * **Platform workflow:** GitHub + GitHub Actions (CI) + Render (CD, deploys only after CI checks pass)
 * **Python:** 3.11.9 locally, in CI and on Render
 
+## CI/CD and branch protection
+
+1. **Protected branch:** `main` has a GitHub branch protection rule that requires a pull request and the `test-and-lint` status check (flake8 + pytest) to pass before merging, with branches up to date (`screenshots/branch_protection*.png`).
+2. **Continuous integration:** `.github/workflows/ci.yml` runs `flake8` and `pytest` on every push and pull request to `main` (`screenshots/continuous_integration.png`).
+3. **Continuous deployment:** Render deploys from the protected `main` branch with Auto-Deploy set to **After CI Checks Pass**, so only commits whose CI checks succeeded are deployed (`screenshots/continuous_deployment.png`).
+4. **Secrets:** no credentials are stored in the repository; the Render deploy hook stays in Render and is not used or committed.
+
 ## Project layout
 
 | Path | Purpose |
